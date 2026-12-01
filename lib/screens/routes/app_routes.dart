@@ -31,4 +31,6 @@ class AppRoutes {
       //page: () => TourGuideDashboard(),
     //),
   ];
+
+static String? get tour_guideDashboard => null;
 }
