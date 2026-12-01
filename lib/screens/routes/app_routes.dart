@@ -1,25 +1,34 @@
+
 import 'package:get/get.dart';
-import 'package:travel_dna/main.dart';
 import 'package:travel_dna/screens/admin/dashboard.dart';
 import 'package:travel_dna/screens/authentication/login.dart';
+import 'package:travel_dna/screens/splash_screen.dart';
 
 class AppRoutes {
+  static const String splash = '/';
+  static const String login= '/login';
+  static const String dashboard = '/dashboard';
 
-  static const login = '/';
-  static const dashboard = '/dashboard';
-
-  static final pages = [
-
+  static final List<GetPage> routes = [
     GetPage(
+      name: splash,
+      page: () => SplashScreen(),
+    ),
+        GetPage(
       name: login,
       page: () => LoginScreen(),
-      // middlewares: [AuthMiddleware()]
     ),
     GetPage(
       name: dashboard,
       page: () => AdminDashboard(),
-      // middlewares: [AuthMiddleware()]
     ),
-
+   // GetPage(
+      //name: user,
+      //page: () => UserDashboard(),
+    //),
+   // GetPage(
+     // name: tourguide,
+      //page: () => TourGuideDashboard(),
+    //),
   ];
 }

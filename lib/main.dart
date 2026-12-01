@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:travel_dna/screens/authentication/login.dart';
 import 'package:travel_dna/screens/routes/app_routes.dart';
+
 
 void main(){
   runApp(MyApp());
@@ -14,8 +15,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute:AppRoutes.login,
-      getPages:AppRoutes.pages ,
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      initialRoute:AppRoutes.splash,
+      getPages:AppRoutes.routes,
     );
   }
 }

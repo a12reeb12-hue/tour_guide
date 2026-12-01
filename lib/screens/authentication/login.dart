@@ -1,117 +1,325 @@
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:travel_dna/screens/routes/app_routes.dart';
+import 'package:travel_dna/core/utilitis/theme.dart';
 
-class LoginScreen extends StatelessWidget {
-  LoginScreen({super.key});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+
+  final TextEditingController emailController =
+      TextEditingController();
+
+  final TextEditingController passwordController =
+      TextEditingController();
+
+  // LOGIN FUNCTION
+
+  void loginUser() {
+
+    String email = emailController.text.trim();
+    String password = passwordController.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
+
+      Get.snackbar(
+        "Error",
+        "Please fill all fields",
+      );
+
+    } else if (password != "12345678") {
+
+      Get.snackbar(
+        "Error",
+        "Incorrect Password",
+      );
+
+    } else {
+
+      // GO TO DASHBOARD
+
+      Get.offNamed('/dashboard');
+
+    }
+  }
+
+  // LOGIN FORM
+
+  Widget loginForm() {
+
+    return Column(
+
+      crossAxisAlignment: CrossAxisAlignment.start,
+
+      children: [
+
+        const Text(
+          "Welcome back, explorer.",
+          style: TextStyle(
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+            color: AppColors.primaryColor,
+          ),
+        ),
+
+        const SizedBox(height: 10),
+
+        const Text(
+          "Log in to pick up where your curiosity left off.",
+          style: TextStyle(
+            fontSize: 15,
+            color: Color(0xFF77766D),
+          ),
+        ),
+
+        const SizedBox(height: 35),
+
+        const Text(
+          "Email Address",
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: AppColors.primaryColor,
+          ),
+        ),
+
+        const SizedBox(height: 8),
+
+        TextField(
+          controller: emailController,
+          keyboardType: TextInputType.emailAddress,
+
+          decoration: InputDecoration(
+            hintText: "Enter your email",
+            prefixIcon: const Icon(
+              Icons.email_outlined,
+              color: AppColors.primaryColor,
+            ),
+
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 20),
+
+        const Text(
+          "Password",
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: AppColors.primaryColor,
+          ),
+        ),
+
+        const SizedBox(height: 8),
+
+        TextField(
+          controller: passwordController,
+          obscureText: true,
+
+          decoration: InputDecoration(
+            hintText: "Enter your password",
+            prefixIcon: const Icon(
+              Icons.lock_outline,
+              color: AppColors.primaryColor,
+            ),
+
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 30),
+
+        SizedBox(
+          width: double.infinity,
+          height: 50,
+
+          child: ElevatedButton(
+
+            onPressed: loginUser,
+
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primaryColor,
+              foregroundColor: Colors.white,
+
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+
+            child: const Text(
+              "Login",
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 20),
+
+        const Center(
+          child: Text(
+            "New here? Create your account",
+            style: TextStyle(
+              color: AppColors.primaryColor,
+            ),
+          ),
+        ),
+
+      ],
+    );
+  }
+
+  // RESPONSIVE SCREEN
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
-      backgroundColor: Color(0xFFF8EBD2),
+
+      backgroundColor: AppColors.backgroundColor,
 
       appBar: AppBar(
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("Login")
-          ],
-        ),
-        backgroundColor: Color(0xFF183D2D),
+        title: const Text("Travel DNA"),
+        backgroundColor: AppColors.primaryColor,
         foregroundColor: Colors.white,
       ),
 
-      body: Padding(
-        padding: EdgeInsets.all(25),
+      body: LayoutBuilder(
 
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+        builder: (context, constraints) {
 
-            SizedBox(height: 30),
+          double screenWidth = constraints.maxWidth;
 
-            Text(
-              "Welcome back, explorer.",
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF183D2D),
+          // MOBILE VIEW
+
+          if (screenWidth < 600) {
+
+            return Center(
+
+              child: SingleChildScrollView(
+
+                padding: const EdgeInsets.all(22),
+
+                child: loginForm(),
+
               ),
-            ),
+            );
+          }
 
-            SizedBox(height: 10),
+          // TABLET VIEW
 
-            Text(
-              "Log in to pick up where your curiosity left off.",
-            ),
+          else if (screenWidth < 1024) {
 
-            SizedBox(height: 30),
+            return Center(
 
-            Text("Email Address"),
+              child: SingleChildScrollView(
 
-            SizedBox(height: 8),
+                padding: const EdgeInsets.all(30),
 
-            TextField(
-              controller: emailController,
-              decoration: InputDecoration(
-                hintText: "Enter your email",
-                border: OutlineInputBorder(),
+                child: Container(
+
+                  width: 550,
+
+                  padding: const EdgeInsets.all(35),
+
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF9EF),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+
+                  child: loginForm(),
+
+                ),
               ),
-            ),
+            );
+          }
 
-            SizedBox(height: 20),
+          // DESKTOP VIEW
 
-            Text("Password"),
+          else {
 
-            SizedBox(height: 8),
+            return Row(
 
-            TextField(
-              controller: passwordController,
-              obscureText: true,
-              decoration: InputDecoration(
-                hintText: "Enter your password",
-                border: OutlineInputBorder(),
-              ),
-            ),
+              children: [
 
-            SizedBox(height: 25),
+                // LEFT SIDE IMAGE
 
-            ElevatedButton(
-              onPressed: () {
-                if (emailController.text.isEmpty ||
-                    passwordController.text.isEmpty) {
+                Expanded(
 
-                  Get.snackbar(
-                    "Error",
-                    "Please fill all fields",
-                  );
+                  flex: 1,
 
-                } else {
-                  Get.toNamed('/dashboard');
-                }
-              },
+                  child: SizedBox(
 
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFF183D2D),
-                foregroundColor: Colors.white,
-                minimumSize: Size(double.infinity, 50),
-              ),
+                    height: double.infinity,
 
-              child: Text("Login"),
-            ),
+                    child: Image.asset(
+                      'assets/images/image1.jpeg',
+                      fit: BoxFit.cover,
+                    ),
 
-            SizedBox(height: 20),
+                  ),
+                ),
 
-            Center(
-              child: Text("New here? Create your account"),
-            ),
+                // RIGHT SIDE LOGIN FORM
 
-          ],
-        ),
+                Expanded(
+
+                  flex: 1,
+
+                  child: Container(
+
+                    height: double.infinity,
+
+                    color: const Color(0xFFFFF9EF),
+
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 45,
+                      vertical: 30,
+                    ),
+
+                    child: Center(
+
+                      child: SingleChildScrollView(
+
+                        child: ConstrainedBox(
+
+                          constraints: const BoxConstraints(
+                            maxWidth: 450,
+                          ),
+
+                          child: loginForm(),
+
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+              ],
+            );
+          }
+
+        },
       ),
     );
+  }
+
+  @override
+  void dispose() {
+
+    emailController.dispose();
+    passwordController.dispose();
+
+    super.dispose();
   }
 }
