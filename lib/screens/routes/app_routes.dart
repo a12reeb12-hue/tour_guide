@@ -1,8 +1,6 @@
 import 'package:get/get.dart';
-import 'package:travel_dna/main.dart';
 import 'package:travel_dna/screens/admin/dashboard.dart';
 import 'package:travel_dna/screens/authentication/login.dart';
-
 class AppRoutes {
 
   static const login = '/';
@@ -20,6 +18,7 @@ class AppRoutes {
       page: () => AdminDashboard(),
       // middlewares: [AuthMiddleware()]
     ),
-
   ];
+
+static String? get tour_guideDashboard => null;
 }
