@@ -1,7 +1,9 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+
 import 'package:travel_dna/core/utilitis/theme.dart';
+import 'package:travel_dna/screens/routes/app_routes.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -22,7 +24,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void loginUser() {
 
-    String email = emailController.text.trim();
+    String email = emailController.text.trim().toLowerCase();
     String password = passwordController.text.trim();
 
     if (email.isEmpty || password.isEmpty) {
@@ -39,11 +41,30 @@ class _LoginScreenState extends State<LoginScreen> {
         "Incorrect Password",
       );
 
+    } else if (email == "admin@gmail.com") {
+
+      // ADMIN DASHBOARD
+
+      Get.offNamed(AppRoutes.adminDashboard);
+
+    } else if (email == "user@gmail.com") {
+
+      // USER DASHBOARD
+
+      Get.offNamed(AppRoutes.userDashboard);
+
+    } else if (email == "tourguide@gmail.com") {
+
+      // TOUR GUIDE DASHBOARD
+
+      Get.offNamed(AppRoutes.tourGuideDashboard);
+
     } else {
 
-      // GO TO DASHBOARD
-
-      Get.offNamed('/dashboard');
+      Get.snackbar(
+        "Error",
+        "Email address not registered",
+      );
 
     }
   }
@@ -95,6 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
           decoration: InputDecoration(
             hintText: "Enter your email",
+
             prefixIcon: const Icon(
               Icons.email_outlined,
               color: AppColors.primaryColor,
@@ -124,6 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
           decoration: InputDecoration(
             hintText: "Enter your password",
+
             prefixIcon: const Icon(
               Icons.lock_outline,
               color: AppColors.primaryColor,
@@ -313,6 +336,8 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
+
+  // DISPOSE CONTROLLERS
 
   @override
   void dispose() {

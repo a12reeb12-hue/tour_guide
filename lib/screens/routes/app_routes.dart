@@ -1,37 +1,51 @@
 
 import 'package:get/get.dart';
+
 import 'package:travel_dna/screens/admin/dashboard.dart';
 import 'package:travel_dna/screens/authentication/login.dart';
 import 'package:travel_dna/screens/splash_screen.dart';
 import 'package:travel_dna/screens/user/dashboard.dart';
+import 'package:travel_dna/screens/tour_guide/dashboard.dart';
 
 class AppRoutes {
+
+  // ROUTE NAMES
+
   static const String splash = '/';
-  static const String login= '/login';
-  static const String dashboard = '/dashboard';
+  static const String login = '/login';
+
+  static const String adminDashboard = '/admindashboard';
+  static const String userDashboard = '/userdashboard';
+  static const String tourGuideDashboard = '/tourguidedashboard';
+
+  // ALL APP ROUTES
 
   static final List<GetPage> routes = [
+
     GetPage(
       name: splash,
       page: () => SplashScreen(),
     ),
-        GetPage(
+
+    GetPage(
       name: login,
       page: () => LoginScreen(),
     ),
+
     GetPage(
-      name: dashboard,
+      name: adminDashboard,
       page: () => AdminDashboard(),
     ),
-   // GetPage(
-      //name: user,
-      //page: () => UserDashboard(),
-    //),
-   // GetPage(
-     // name: tourguide,
-      //page: () => TourGuideDashboard(),
-    //),
-  ];
 
-static String? get tour_guideDashboard => null;
+    GetPage(
+      name: userDashboard,
+      page: () => UserDashboard(),
+    ),
+
+    GetPage(
+      name: tourGuideDashboard,
+      page: () => TourGuideDashboard(),
+    ),
+
+  ];
 }
