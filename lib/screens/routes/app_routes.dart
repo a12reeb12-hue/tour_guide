@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:travel_dna/screens/admin/dashboard.dart';
 import 'package:travel_dna/screens/authentication/login.dart';
 import 'package:travel_dna/screens/splash_screen.dart';
+import 'package:travel_dna/screens/user/dashboard.dart';
 
 class AppRoutes {
   static const String splash = '/';
